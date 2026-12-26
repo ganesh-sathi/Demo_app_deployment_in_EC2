@@ -1,8 +1,9 @@
 import boto3
-from botocore.exceptions import ClientError
+from botocore.exceptions import ClientError, NoCredentialsError
 import json
 import os
 from pathlib import Path
+from typing import Protocol
 from dotenv import load_dotenv
 
 
@@ -10,6 +11,45 @@ LOCAL_FILE_PATH = "data_source/project_requriements.pdf"
 S3_OBJECT_KEY = "documents/document.json"  # Destination path & filename inside S3
 
 ENV_FILE = Path(__file__).resolve().parents[2] / "tests" / ".env"
+
+
+class S3Client(Protocol):
+    def upload_file(self, filename: str, bucket: str, object_key: str) -> None: ...
+
+
+def _create_s3_client() -> S3Client:
+    session = boto3.Session(
+        profile_name=os.environ.get("AWS_PROFILE"),
+        region_name=(
+            os.environ.get("AWS_REGION")
+            or os.environ.get("AWS_DEFAULT_REGION")
+            or "ap-south-1"
+        ),
+    )
+    return session.client("s3")
+
+
+def upload_document(
+    file_path: str | Path,
+    bucket_name: str,
+    object_key: str,
+    s3_client: S3Client | None = None,
+) -> None:
+    document = Path(file_path)
+    if not document.is_file():
+        raise FileNotFoundError(f"Document does not exist or is not a file: {document}")
+    if not bucket_name or not bucket_name.strip():
+        raise ValueError("Bucket name must not be empty")
+    if not object_key or not object_key.strip():
+        raise ValueError("Object key must not be empty")
+
+    client = s3_client if s3_client is not None else _create_s3_client()
+    try:
+        client.upload_file(str(document), bucket_name, object_key)
+    except NoCredentialsError as exc:
+        raise RuntimeError(
+            "AWS credentials were not found. Configure an AWS profile or IAM role."
+        ) from exc
 
 
 def _load_aws_settings() -> dict[str, str]:
