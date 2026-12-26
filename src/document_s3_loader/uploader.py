@@ -48,7 +48,7 @@ def upload_to_s3(file_path: str, bucket: str, object_key: str) -> bool:
 
 
 def upload_purchase_order_to_s3(file_path: str, bucket: str, object_key: str) -> bool:
-    for iteration in range(3):
+    for iteration in range(5):
         with open(file_path, "r", encoding="utf-8") as file:
             purchase_order = json.load(file)
 
