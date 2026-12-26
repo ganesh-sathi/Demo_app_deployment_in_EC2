@@ -1,0 +1,42 @@
+{
+  "purchase_order": {
+    "po_number": "PO-2026-4426",
+    "order_date": "2026-12-10",
+    "expected_delivery_date": "2026-12-18",
+    "buyer": {
+      "name": "Meridian Logistics Corp.",
+      "department": "Infrastructure"
+    },
+    "approved_by": {
+      "name": "R. Sharma",
+      "title": "Director of Engineering"
+    },
+    "vendor": {
+      "name": "Apex Cloud Solutions Pvt. Ltd.",
+      "vendor_id": "VND-8841"
+    },
+    "items": [
+      {
+        "item_code": "CLD-GPU-01",
+        "description": "Enterprise GPU Compute Cluster",
+        "quantity": 2,
+        "unit_price": 4500.0,
+        "total": 9000.0
+      },
+      {
+        "item_code": "CLD-STR-10",
+        "description": "Managed Storage Add-on (10 TB)",
+        "quantity": 3,
+        "unit_price": 1000.0,
+        "total": 3000.0
+      }
+    ],
+    "authorized_subtotal": 12000.0,
+    "estimated_tax": {
+      "rate_percent": 10,
+      "amount": 1200.0
+    },
+    "total_authorized_spend": 13200.0,
+    "status": "APPROVED"
+  }
+}

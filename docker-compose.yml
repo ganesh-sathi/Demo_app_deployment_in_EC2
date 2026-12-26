@@ -1,0 +1,10 @@
+services:
+  purchase-order-uploader:
+    build:
+      context: .
+    env_file:
+      - ./tests/.env
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    volumes:
+      - ./data_source:/app/data_source
+    restart: "no"
